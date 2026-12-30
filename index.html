@@ -15,12 +15,12 @@ h1{font-size:clamp(1.45rem,4vw,2.3rem);line-height:1;margin:0;letter-spacing:-.0
 .header-actions{display:flex;gap:8px;flex-wrap:wrap}.pill{padding:9px 13px;border-radius:14px;background:#ffffff12;border:1px solid #ffffff20;color:var(--muted);font-weight:700}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px;align-items:start}
 .panel{background:linear-gradient(155deg,#222d60ee,#171f48f2);border:1px solid #a9baff2a;border-radius:24px;box-shadow:0 16px 40px #05091f70,inset 0 1px #ffffff18}
-.game-panel{padding:16px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:13px}
+.game-panel{padding:16px}.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:13px}
 .stat{background:#10183b99;border:1px solid #ffffff13;border-radius:15px;padding:9px 10px;text-align:center}.stat small{display:block;color:var(--muted);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.stat strong{display:block;font-size:1.12rem;margin-top:2px}
 .level-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 2px 12px}.level-name{font-weight:900}.hint{color:var(--muted);font-size:.85rem}
 .board-wrap{background:linear-gradient(145deg,#111938,#18234b);border-radius:22px;padding:12px;border:1px solid #ffffff20;box-shadow:inset 0 5px 14px #03081d88}
-.board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;max-width:650px;margin:auto;touch-action:pan-y;user-select:none}
-.tile{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;position:relative;font-size:clamp(1rem,3vw,1.7rem);font-weight:900;min-width:0;transition:transform .12s,filter .12s;background:linear-gradient(145deg,#344477,#26345f);box-shadow:0 4px 0 #151e43,inset 0 1px #ffffff22}
+.board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;max-width:650px;width:100%;margin:auto;touch-action:none;user-select:none}
+.tile{width:100%;aspect-ratio:1 / 1;border-radius:12px;display:grid;place-items:center;position:relative;font-size:clamp(1rem,3vw,1.7rem);font-weight:900;min-width:0;transition:transform .12s,filter .12s;background:linear-gradient(145deg,#344477,#26345f);box-shadow:0 4px 0 #151e43,inset 0 1px #ffffff22}
 .tile.floor{background:linear-gradient(145deg,#2c3b70,#202d5c);box-shadow:0 4px 0 #141d43,inset 0 1px #ffffff20}
 .tile.wall{background:linear-gradient(145deg,#6876a7,#394775);box-shadow:0 5px 0 #29365e,inset 0 2px #ffffff55;color:#aeb9e2}
 .tile.goal{background:linear-gradient(145deg,#31d6b0,#168b91);box-shadow:0 5px 0 #08636c,inset 0 2px #ffffff66}
@@ -28,7 +28,6 @@ h1{font-size:clamp(1.45rem,4vw,2.3rem);line-height:1;margin:0;letter-spacing:-.0
 .tile.trap{background:linear-gradient(145deg,#ff8c9b,#c94772);box-shadow:0 5px 0 #8c3159}
 .tile.key{background:linear-gradient(145deg,#ffe991,#e5a52d);box-shadow:0 5px 0 #96641d}
 .tile.player{background:linear-gradient(145deg,#72f0ff,#397fe8);box-shadow:0 5px 0 #2452a6,inset 0 2px #e6ffff;z-index:1;transform:translateY(-2px);filter:drop-shadow(0 5px 5px #070d2a99)}
-.tile .tiny{position:absolute;right:5px;bottom:2px;font-size:.55rem;color:#ffffff99}
 .controls{display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,48px);gap:7px;justify-content:center;margin:15px auto 4px}
 .ctrl{border-radius:14px;background:linear-gradient(145deg,#5367b4,#35458c);box-shadow:0 4px 0 #222e67;border:1px solid #ffffff30;font-size:1.25rem;font-weight:900}.ctrl:active,.action:active{transform:translateY(3px);box-shadow:none}
 .ctrl.up{grid-column:2}.ctrl.left{grid-column:1;grid-row:2}.ctrl.down{grid-column:2;grid-row:2}.ctrl.right{grid-column:3;grid-row:2}
@@ -38,15 +37,16 @@ h1{font-size:clamp(1.45rem,4vw,2.3rem);line-height:1;margin:0;letter-spacing:-.0
 .levels{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.level-btn{padding:9px 0;border-radius:11px;background:#ffffff12;border:1px solid #ffffff1c;font-weight:900;color:#dce5ff}.level-btn.active{background:linear-gradient(145deg,#48e5ff,#6a8dff);color:#101638}.level-btn:disabled{opacity:.3;cursor:not-allowed}
 .footer{text-align:center;color:#8795c9;font-size:.76rem;padding:2px}
 .overlay{position:fixed;inset:0;background:#080d24cc;display:none;place-items:center;padding:18px;z-index:5}.overlay.show{display:grid}.modal{width:min(440px,100%);padding:25px;text-align:center;border-radius:25px;background:linear-gradient(145deg,#2a3775,#172047);border:1px solid #ffffff35;box-shadow:0 25px 80px #0009}.modal h2{font-size:2rem;margin:5px 0 8px}.modal p{color:#d1dcff;line-height:1.5}.modal .big{font-size:3.5rem}
-@media(max-width:800px){body{padding:10px}.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr}.sidebar .side-title,.sidebar .mission,.sidebar .message,.sidebar .actions,.sidebar .levels,.sidebar .legend{grid-column:1/-1}.stats{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:430px){.game-panel{padding:10px}.board-wrap{padding:8px}.board{gap:5px}.tile{border-radius:8px}.stats{gap:5px}.stat{padding:7px 3px}.stat strong{font-size:.95rem}.stat small{font-size:.62rem}.sidebar{padding:12px}.pill{padding:8px 10px;font-size:.8rem}}
+.settings-modal{text-align:left}.settings-modal h2{text-align:center}.volume-row{margin:20px 0}.volume-row label{display:flex;justify-content:space-between;gap:10px;font-weight:800;margin-bottom:9px}.volume-row input{width:100%;accent-color:#48e5ff}.settings-note{font-size:.82rem;color:var(--muted);text-align:center;margin:10px 0 18px}
+@media(max-width:800px){body{padding:10px}.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr}.sidebar .side-title,.sidebar .mission,.sidebar .message,.sidebar .actions,.sidebar .levels,.sidebar .legend{grid-column:1/-1}.stats{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:430px){.game-panel{padding:10px}.board-wrap{padding:8px}.board{gap:5px}.tile{border-radius:8px}.stats{gap:4px}.stat{padding:7px 2px}.stat strong{font-size:.9rem}.stat small{font-size:.57rem;letter-spacing:.02em}.sidebar{padding:12px}.pill{padding:8px 10px;font-size:.8rem}}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
  <div class="brand"><div class="logo">🧠</div><div><h1>Crazy Brain Battle</h1><div class="tag">Think fast. Find the gems. Escape the maze!</div></div></div>
- <div class="header-actions"><div class="pill">⭐ <span id="totalStars">0</span> stars</div><div class="pill">🏅 <span id="bestScore">0</span> best</div></div>
+ <div class="header-actions"><div class="pill">⭐ <span id="totalStars">0</span> stars</div><div class="pill">🏅 <span id="bestScore">0</span> best</div><button class="pill" id="settingsBtn" type="button">⚙️ Settings</button></div>
 </header>
 <div class="layout">
  <main class="panel game-panel">
@@ -54,6 +54,7 @@ h1{font-size:clamp(1.45rem,4vw,2.3rem);line-height:1;margin:0;letter-spacing:-.0
    <div class="stat"><small>Level</small><strong id="levelStat">1 / 10</strong></div>
    <div class="stat"><small>Moves</small><strong id="moves">0</strong></div>
    <div class="stat"><small>Gems</small><strong id="gems">0 / 3</strong></div>
+   <div class="stat"><small>Keys</small><strong id="keys">0</strong></div>
    <div class="stat"><small>Score</small><strong id="score">0</strong></div>
   </div>
   <div class="level-row"><div class="level-name" id="levelName">The First Brainwave</div><div class="hint" id="levelHint">Collect 3 gems → reach the portal</div></div>
@@ -61,7 +62,7 @@ h1{font-size:clamp(1.45rem,4vw,2.3rem);line-height:1;margin:0;letter-spacing:-.0
   <div class="controls" aria-label="Movement controls">
    <button class="ctrl up" data-dir="up" aria-label="Move up">▲</button><button class="ctrl left" data-dir="left" aria-label="Move left">◀</button><button class="ctrl down" data-dir="down" aria-label="Move down">▼</button><button class="ctrl right" data-dir="right" aria-label="Move right">▶</button>
   </div>
-  <div class="footer">Use arrow keys / WASD, swipe the board, or tap the arrows.</div>
+  <div class="footer">Move with arrow keys / WASD, swipe the board, or tap the arrows. Press Z to undo.</div>
  </main>
  <aside class="panel sidebar">
   <div class="side-title">🚀 Your mission</div>
@@ -73,52 +74,346 @@ h1{font-size:clamp(1.45rem,4vw,2.3rem);line-height:1;margin:0;letter-spacing:-.0
   <div class="legend">
    <span><i class="dot">🧍</i> You</span><span><i class="dot">💎</i> Gem</span><span><i class="dot">🌀</i> Portal</span><span><i class="dot">🗝️</i> Key</span><span><i class="dot">🟣</i> Slime</span><span><i class="dot">🧱</i> Wall</span>
   </div>
-  <div class="actions"><button class="action" id="undo">↶ Undo</button><button class="action" id="hint">💡 Hint</button><button class="action" id="restart">↻ Restart</button><button class="action gold" id="sound">🔊 Sound on</button></div>
+  <div class="actions"><button class="action" id="undo">↶ Undo</button><button class="action" id="hint">💡 Hint</button><button class="action" id="restart">↻ Restart</button><button class="action gold" id="rearrange">🔀 Rearrange (3)</button></div>
  </aside>
 </div>
 <div class="footer">A colorful little brain adventure • Made for curious minds of all ages</div>
 </div>
-<div class="overlay" id="overlay"><div class="modal"><div class="big" id="modalEmoji">🎉</div><h2 id="modalTitle">Level complete!</h2><p id="modalText">You did it!</p><button class="action primary" id="nextLevel">Next level →</button></div></div>
+<div class="overlay" id="settingsOverlay"><div class="modal settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><h2 id="settingsTitle">⚙️ Audio Settings</h2><div class="volume-row"><label for="musicVolume">🎵 Background music <span id="musicValue">35%</span></label><input id="musicVolume" type="range" min="0" max="100" value="35"></div><div class="volume-row"><label for="tuneVolume">🔔 Game tunes & voice <span id="tuneValue">65%</span></label><input id="tuneVolume" type="range" min="0" max="100" value="65"></div><div class="settings-note">Move either slider to 0 to turn that audio off.</div><button class="action primary" id="closeSettings" style="width:100%">Done</button></div></div>
+<div class="overlay" id="overlay"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText"><div class="big" id="modalEmoji">🎉</div><h2 id="modalTitle">Level complete!</h2><p id="modalText">You did it!</p><button class="action primary" id="nextLevel">Next level →</button></div></div>
 <script>
 (()=>{
 const layouts=[
- {name:"The First Brainwave",map:["#######","#S..G.#","#.#.#.#","#G...P#","#.###.#","#G....#","#######"],gems:3},
- {name:"Zigzag Galaxy",map:["#######","#S#..G#","#.#.#.#","#G..#P#","###.#.#","#G....#","#######"],gems:3},
- {name:"The Slime Shuffle",map:["#######","#S..T.#","#.#.#G#","#G..#P#","#.T...#","#G....#","#######"],gems:3},
- {name:"Key to the Cosmos",map:["#######","#S..K.#","###.#G#","#G..#P#","#.#...#","#G....#","#######"],gems:3},
- {name:"Crossroads Chaos",map:["#######","#S#G..#","#...#.#","#G#..P#","#.#T#.#","#G....#","#######"],gems:3},
- {name:"The Mirror Maze",map:["#######","#S..#G#","#.#...#","#G.#P.#","#...#.#","#G....#","#######"],gems:3},
- {name:"Tiny Tunnels",map:["#######","#S#G..#","#.#.#.#","#G..#P#","##T#..#","#G....#","#######"],gems:3},
- {name:"Gemstorm",map:["#######","#S.G..#","#.#T#.#","#G....#","#.##.P#","#G....#","#######"],gems:3},
- {name:"Brain Bender",map:["#######","#S..#G#","#.#...#","#G#.#P#","#...#T#","#G....#","#######"],gems:3},
- {name:"The Grand Escape",map:["#######","#S#..G#","#...#.#","#G.#..#","#.#T#P#","#G....#","#######"],gems:3}
+ {name:"The First Brainwave",map:["#######","#S..G.#","#.#.#.#","#G...P#","#.###.#","#G....#","#######"]},
+ {name:"Zigzag Galaxy",map:["#######","#S#..G#","#.#.#.#","#G..#P#","###.#.#","#G....#","#######"]},
+ {name:"The Slime Shuffle",map:["#######","#S.KT.#","#.#.#G#","#G..#P#","#.T...#","#G....#","#######"],requiresKey:true},
+ {name:"Key to the Cosmos",map:["#######","#S.G..#","###D#P#","#G....#","#.#...#","#G.G..#","#######"],lock:{door:{x:3,y:2},gem:{x:3,y:1}}},
+ {name:"Crossroads Chaos",map:["#######","#S#G#G#","#...#P#","#G....#","#.T#..#","#G....#","#######"]},
+ {name:"The Mirror Maze",map:["#######","#S..#G#","#.#...#","#G.#P.#","#...#.#","#G....#","#######"]},
+ {name:"Tiny Tunnels",map:["#######","#S#G..#","#.#.#.#","#G..P#","#.T#..#","#G....#","#######"]},
+ {name:"Gemstorm",map:["#######","#S.G..#","#.#T#.#","#G....#","#.##.P#","#G....#","#######"]},
+ {name:"Brain Bender",map:["#######","#S..#G#","#.#...#","#G#.#P#","#...#T#","#G....#","#######"]},
+ {name:"The Grand Escape",map:["#######","#S#..G#","#...#.#","#G.#..#","#.#T#P#","#G....#","#######"]}
 ];
-let level=0,grid=[],start={x:1,y:1},player={...start},gems=[],got=0,moves=0,score=0,stars=0,unlocked=1,history=[],sound=true,won=false;
+let level=0,grid=[],start={x:1,y:1},player={...start},gems=[],got=0,moves=0,score=0,stars=0,unlocked=1,history=[],won=false;
+let musicVolume=0.35,tuneVolume=0.65,rearrangesLeft=3;
+let keys=0,levelStartKeys=0,activeLock=null,doorOpen=false,requiredGemCount=0;
+const safeNumber=(key,fallback,min=0,max=1e9)=>{try{const raw=localStorage.getItem(key);if(raw===null)return fallback;const n=Number(raw);return Number.isFinite(n)?Math.min(max,Math.max(min,n)):fallback}catch(e){return fallback}};
+function save(key,value){try{localStorage.setItem(key,String(value))}catch(e){}}
+let voiceList=[];
+function refreshVoices(){if('speechSynthesis' in window)voiceList=speechSynthesis.getVoices()||[]}
+if('speechSynthesis' in window){refreshVoices();speechSynthesis.onvoiceschanged=refreshVoices}
+function speak(text,celebration=false){
+ if(!('speechSynthesis' in window)||tuneVolume<=0)return;
+ try{
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  const voices=voiceList.length?voiceList:speechSynthesis.getVoices();
+  const preferred=voices.find(v=>/^en-IN/i.test(v.lang))||voices.find(v=>/^en-GB/i.test(v.lang))||voices.find(v=>/^en-US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
+  if(preferred)u.voice=preferred;
+  u.rate=celebration?0.98:1.04;u.pitch=celebration?1.32:1.12;u.volume=tuneVolume;
+  speechSynthesis.speak(u);
+ }catch(e){}
+}
 const $=id=>document.getElementById(id);
-function beep(freq=500,dur=.07){if(!sound)return;try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;o.type="sine";g.gain.value=.045;o.connect(g);g.connect(c.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,c.currentTime+dur);o.stop(c.currentTime+dur)}catch(e){}}
-function loadLevel(n){level=n;let data=layouts[n];grid=data.map.map(r=>r.split(""));gems=[];got=0;moves=0;score=0;history=[];won=false;
-grid.forEach((row,y)=>row.forEach((v,x)=>{if(v==="S"){start={x,y};player={x,y};grid[y][x]="."}if(v==="G"){gems.push({x,y});grid[y][x]="."}}));
-$("levelName").textContent=data.name;$("levelHint").textContent="Collect "+gems.length+" gems → reach the portal";$("mission").textContent="Collect every glowing gem, then step into the 🌀 portal. Watch out for slime traps and find the key when you see one!";
-$("message").textContent="New level! Plan your route, brain champion.";render();updateStats();renderLevels()}
-function snapshot(){history.push({player:{...player},got,moves,score,gems:gems.map(g=>({...g})),grid:grid.map(r=>r.slice())});if(history.length>30)history.shift()}
+let audioContext=null,musicTimer=null,musicStep=0,musicActive=false,fanfareTimers=[];
+function clearFanfare(){fanfareTimers.forEach(clearTimeout);fanfareTimers=[];}
+const musicNotes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,987.77,880,783.99,659.25,587.33];
+function musicTone(freq,dur=.34,gain=.012,type='sine'){
+ if(musicVolume<=0||!audioContext)return;
+ try{const now=audioContext.currentTime,o=audioContext.createOscillator(),g=audioContext.createGain();o.type=type;o.frequency.setValueAtTime(freq,now);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(gain,now+.035);g.gain.exponentialRampToValueAtTime(.0001,now+dur);o.connect(g);g.connect(audioContext.destination);o.start(now);o.stop(now+dur+.03)}catch(e){}
+}
+function startMusic(){
+ if(musicVolume<=0||musicActive||won)return;
+ try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;audioContext=audioContext||new Ctx();if(audioContext.state==='suspended')audioContext.resume();musicActive=true;musicStep=0;
+  const tick=()=>{if(!musicActive||musicVolume<=0)return;const n=musicNotes[musicStep%musicNotes.length];musicTone(n,.38,.010*musicVolume,'sine');if(musicStep%4===0)musicTone(n/2,.55,.006*musicVolume,'triangle');if(musicStep%8===0)musicTone(n*1.5,.28,.003*musicVolume,'sine');musicStep++};
+  tick();musicTimer=setInterval(tick,390);
+ }catch(e){musicActive=false}
+}
+function stopMusic(){musicActive=false;if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
+function stopRewardVoice(){clearFanfare();if('speechSynthesis'in window){try{speechSynthesis.cancel()}catch(e){}}}
+function beep(freq=500,dur=.07){if(tuneVolume<=0)return;try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;audioContext=audioContext||new Ctx();if(audioContext.state==='suspended')audioContext.resume();const o=audioContext.createOscillator(),g=audioContext.createGain();o.frequency.value=freq;o.type='triangle';g.gain.setValueAtTime(.045*tuneVolume,audioContext.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+dur);o.connect(g);g.connect(audioContext.destination);o.start();o.stop(audioContext.currentTime+dur)}catch(e){}}
+function victoryFanfare(){
+ clearFanfare();
+ if(tuneVolume<=0)return;
+ [523,659,784,1047,1319].forEach((f,i)=>fanfareTimers.push(setTimeout(()=>beep(f,.17),i*105)));
+}
+function loadLevel(n,entryPoint=null,carriedKeys=0){
+ stopRewardVoice();stopMusic();
+ level=n;rearrangesLeft=3;$("rearrange").textContent="🔀 Rearrange ("+rearrangesLeft+")";
+ // Carry the key collected in Level 3 into Level 4. Keep the starting balance for Restart.
+ keys=Math.max(0,Math.min(99,Number(carriedKeys)||0));
+ const data=layouts[n];if(data.lock)keys=Math.max(keys,1);levelStartKeys=keys;save("cbbKeys",keys);
+grid=data.map.map(r=>r.split(""));gems=[];got=0;moves=0;score=0;history=[];won=false;
+ activeLock=data.lock||null;doorOpen=false;
+ grid.forEach((row,y)=>row.forEach((v,x)=>{
+  if(v==="S"){start={x,y};player={x,y};grid[y][x]="."}
+  if(v==="G"){
+   const isLockedGem=activeLock&&activeLock.gem.x===x&&activeLock.gem.y===y;
+   gems.push({x,y,taken:false,hidden:!!isLockedGem});
+   grid[y][x]=".";
+  }
+ }));
+ requiredGemCount=gems.length;
+ if(activeLock)grid[activeLock.door.y][activeLock.door.x]="D";
+ if(entryPoint){
+  const queue=[{x:start.x,y:start.y}],seen=new Set([start.x+","+start.y]);
+  for(let i=0;i<queue.length;i++){
+   const p=queue[i];
+   for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+    const x=p.x+dx,y=p.y+dy,k=x+","+y;
+    if(x<0||x>=7||y<0||y>=7||seen.has(k))continue;
+    const tile=grid[y][x];
+    if(tile==="#"||tile==="D")continue;
+    seen.add(k);queue.push({x,y});
+   }
+  }
+  const candidates=[...seen].filter(k=>{const [x,y]=k.split(",").map(Number);return grid[y][x]==="."&&!gems.some(g=>g.x===x&&g.y===y)}).map(k=>{const [x,y]=k.split(",").map(Number);return {x,y,d:Math.abs(x-entryPoint.x)+Math.abs(y-entryPoint.y)}});
+  candidates.sort((a,b)=>a.d-b.d);
+  if(candidates.length)player={x:candidates[0].x,y:candidates[0].y};
+ }
+ $("levelName").textContent=data.name;
+ $("levelHint").textContent="Collect "+requiredGemCount+" gems → reach the portal";
+ $("mission").textContent=activeLock
+  ?"Use your 🗝️ key to open the 🔒 vault door and reveal the hidden diamond. Then collect every gem and reach the portal."
+  :data.requiresKey?"Collect all gems AND the 🗝️ key before entering the portal.":"Collect every glowing gem, then step into the 🌀 portal. Watch out for slime traps!";
+ $("message").textContent=activeLock?"Locked vault ahead! You have a 🗝️ key. Walk into the 🔒 door.":"New level! Plan your route, brain champion.";
+ render();updateStats();renderLevels();
+}
+function snapshot(){history.push({player:{...player},got,moves,score,keys,doorOpen,gems:gems.map(g=>({...g})),grid:grid.map(r=>r.slice())});if(history.length>30)history.shift()}
 function tileAt(x,y){return grid[y]?.[x]??"#"}
-function move(dir){if(won)return;let dx=0,dy=0;if(dir==="up")dy=-1;if(dir==="down")dy=1;if(dir==="left")dx=-1;if(dir==="right")dx=1;let nx=player.x+dx,ny=player.y+dy,t=tileAt(nx,ny);if(t==="#"){beep(150,.04);$("message").textContent="Bonk! That's a wall. Try another route.";return}
-snapshot();player={x:nx,y:ny};moves++;if(t==="T"){score=Math.max(0,score-10);$("message").textContent="SPLAT! Slime trap! -10 points. Keep going!";beep(180,.16)}else if(t==="K"){grid[ny][nx]=".";score+=30;$("message").textContent="Key collected! (A shiny bonus for your brain.)";beep(820,.1)}else if(t==="P"){if(got<gems.length){$("message").textContent="Portal is locked! You still need "+(gems.length-got)+" gem(s).";beep(240,.1);render();updateStats();return}else{winLevel();return}}
-let gemIndex=gems.findIndex(g=>g.x===nx&&g.y===ny&&!g.taken);if(gemIndex>=0){gems[gemIndex].taken=true;got++;score+=100;$("message").textContent="Gem grabbed! ✨ "+got+" of "+gems.length+" collected.";beep(760,.12)}
-score+=5;render();updateStats()}
-function render(){let board=$("board");board.innerHTML="";for(let y=0;y<7;y++)for(let x=0;x<7;x++){let v=tileAt(x,y),el=document.createElement("div");el.className="tile "+(v==="#"?"wall":"floor");let gem=gems.find(g=>g.x===x&&g.y===y&&!g.taken);if(gem){el.className="tile gem";el.textContent="💎"}else if(v==="P"){el.className="tile goal";el.textContent="🌀"}else if(v==="T"){el.className="tile trap";el.textContent="🟣"}else if(v==="K"){el.className="tile key";el.textContent="🗝️"}else if(v==="#"){el.textContent="◆"}if(player.x===x&&player.y===y){el.className="tile player";el.textContent="🧑‍🚀"}board.appendChild(el)}}
-function updateStats(){$("levelStat").textContent=(level+1)+" / "+layouts.length;$("moves").textContent=moves;$("gems").textContent=got+" / "+gems.length;$("score").textContent=score;$("totalStars").textContent=stars;$("bestScore").textContent=Number(localStorage.cbbBest||0)}
-function renderLevels(){$("levels").innerHTML="";layouts.forEach((l,i)=>{let b=document.createElement("button");b.className="level-btn"+(i===level?" active":"");b.textContent=i+1;b.disabled=i>=unlocked;b.title=l.name;b.onclick=()=>loadLevel(i);$("levels").appendChild(b)})}
-function winLevel(){won=true;let earned=got===3?3:2;stars+=earned;let total=score+Math.max(0,100-moves*2);score=total;let best=Number(localStorage.cbbBest||0);if(score>best)localStorage.cbbBest=score;unlocked=Math.max(unlocked,Math.min(layouts.length,level+2));localStorage.cbbUnlocked=unlocked;localStorage.cbbStars=stars;localStorage.cbbBest=Math.max(Number(localStorage.cbbBest||0),score);$("modalEmoji").textContent="🏆";$("modalTitle").textContent=level===layouts.length-1?"Brain Battle Champion!":"Level complete!";$("modalText").textContent="You escaped in "+moves+" moves and earned "+earned+" stars! Final score: "+score+". Your brain is on fire!";$("nextLevel").textContent=level===layouts.length-1?"Play again ↻":"Next level →";$("overlay").classList.add("show");beep(900,.2);setTimeout(()=>beep(1100,.2),120);updateStats();renderLevels()}
-function undo(){if(!history.length||won)return;let s=history.pop();player=s.player;got=s.got;moves=s.moves;score=s.score;gems=s.gems;grid=s.grid;$("message").textContent="One move rewound. A clever brain learns from every step.";render();updateStats();beep(400,.07)}
-function hint(){if(won)return;let remaining=gems.filter(g=>!g.taken);let target=remaining[0]||{x:5,y:3};let dx=target.x-player.x,dy=target.y-player.y;let d=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");$("message").textContent="Hint: try moving "+d+" toward "+(remaining.length?"the nearest glowing gem":"the portal")+".";beep(620,.08)}
+function move(dir){
+ if(won)return;
+ let dx=0,dy=0;if(dir==="up")dy=-1;if(dir==="down")dy=1;if(dir==="left")dx=-1;if(dir==="right")dx=1;
+ const nx=player.x+dx,ny=player.y+dy,t=tileAt(nx,ny);
+ if(t==="#"){beep(150,.04);$("message").textContent="Bonk! That's a wall.";return}
+ stopRewardVoice();startMusic();
+ if(t==="D"&&!doorOpen){
+  if(keys<1){$("message").textContent="🔒 Locked! Collect a 🗝️ key first.";beep(190,.12);return}
+  snapshot();keys--;doorOpen=true;grid[ny][nx]=".";
+  gems.forEach(g=>{if(g.hidden)g.hidden=false;});
+  save("cbbKeys",keys);
+  player={x:nx,y:ny};moves++;score+=25;
+  $("message").textContent="🔓 Door unlocked! The hidden diamond is revealed.";
+  beep(920,.12);render();updateStats();return;
+ }
+ snapshot();player={x:nx,y:ny};moves++;
+ if(t==="T"){score=Math.max(0,score-10);$("message").textContent="SPLAT! Slime trap! -10 points.";beep(180,.16)}
+ else if(t==="K"){grid[ny][nx]=".";keys++;save("cbbKeys",keys);score+=30;$("message").textContent="Key collected! 🗝️";beep(820,.1)}
+ else if(t==="P"){
+  if(got<requiredGemCount){$("message").textContent="Portal locked! Need "+(requiredGemCount-got)+" more gem(s).";beep(240,.1);render();updateStats();return}
+  if(layouts[level].requiresKey&&keys<1){$("message").textContent="Portal locked! Collect the 🗝️ key before leaving this level.";beep(240,.1);render();updateStats();return}
+  winLevel();return;
+ }
+ const gi=gems.findIndex(g=>g.x===nx&&g.y===ny&&!g.taken&&!g.hidden);
+ if(gi>=0){gems[gi].taken=true;got++;score+=100;$("message").textContent="Gem grabbed! ✨ "+got+" of "+requiredGemCount+".";beep(760,.12)}
+ render();updateStats();
+}
+function render(){
+ const board=$("board");
+ const frag=document.createDocumentFragment();
+ for(let y=0;y<7;y++)for(let x=0;x<7;x++){
+  const v=tileAt(x,y),el=document.createElement("div");
+  el.className="tile "+(v==="#"?"wall":"floor");
+  const gem=gems.find(g=>g.x===x&&g.y===y&&!g.taken&&!g.hidden);
+  if(gem){el.className="tile gem";el.textContent="💎"}
+  else if(v==="P"){el.className="tile goal";el.textContent="🌀"}
+  else if(v==="T"){el.className="tile trap";el.textContent="🟣"}
+  else if(v==="K"){el.className="tile key";el.textContent="🗝️"}
+  else if(v==="D"){el.className="tile key";el.textContent="🔒"}
+  else if(v==="#"){el.textContent="◆"}
+  if(player.x===x&&player.y===y){el.className="tile player";el.textContent="🧑‍🚀"}
+  frag.appendChild(el);
+ }
+ board.replaceChildren(frag);
+}
+function updateStats(){
+ $("levelStat").textContent=(level+1)+" / "+layouts.length;
+ $("moves").textContent=moves;$("gems").textContent=got+" / "+requiredGemCount;
+ $("score").textContent=score;$("keys").textContent=keys;$("totalStars").textContent=stars;
+ $("bestScore").textContent=safeNumber("cbbBest",0);
+}
+function renderLevels(){
+ $("levels").innerHTML="";
+ layouts.forEach((l,i)=>{
+  const b=document.createElement("button");
+  b.className="level-btn"+(i===level?" active":"");
+  b.textContent=i+1;b.disabled=i>=unlocked;b.title=l.name;
+  b.onclick=()=>loadLevel(i);$("levels").appendChild(b);
+ });
+}
+function winLevel(){
+ stopMusic();
+ window.cbbPortalExit={x:player.x,y:player.y};
+ won=true;
+ const earned=moves<=18?3:(moves<=28?2:1);
+ let previous={};
+ try{previous=JSON.parse(localStorage.getItem('cbbLevelStars')||'{}');if(!previous||typeof previous!=='object'||Array.isArray(previous))previous={}}catch(e){previous={}}
+ const oldBest=Math.max(0,Math.min(3,Number(previous[level])||0));
+ stars+=Math.max(0,earned-oldBest);previous[level]=Math.max(oldBest,earned);
+ save('cbbLevelStars',JSON.stringify(previous));
+ score+=Math.max(0,100-moves*2);
+ const best=safeNumber('cbbBest',0);if(score>best)save('cbbBest',score);
+ unlocked=Math.max(unlocked,Math.min(layouts.length,level+2));
+ save('cbbUnlocked',unlocked);save('cbbStars',stars);
+ const final=level===layouts.length-1;
+ $('modalEmoji').textContent=final?'🎊👑🎊':'🏆';
+ $('modalTitle').textContent=final?'CONGRATULATIONS, CHAMPION!':earned===3?'PERFECT CLEAR!':'LEVEL CLEARED!';
+ $('modalText').textContent=final
+  ? 'You conquered all 10 levels! Final score: '+score+'. Total stars: '+stars+'!'
+  : 'Finished in '+moves+' moves ('+earned+' stars). Score: '+score+'.';
+ $('nextLevel').textContent=final?'Restart campaign ↻':'Next level →';
+ $('overlay').classList.add('show');
+ victoryFanfare();
+ speak(final?'Congratulations, champion! You have completed all ten levels of Crazy Brain Battle!':'Level complete!',true);
+ updateStats();renderLevels();
+}
+function undo(){
+ if(!history.length||won)return;
+ const s=history.pop();
+ player=s.player;got=s.got;moves=s.moves;score=s.score;keys=s.keys??keys;doorOpen=!!s.doorOpen;gems=s.gems;grid=s.grid;
+ save("cbbKeys",keys);
+ $("message").textContent="One move rewound.";
+ render();updateStats();beep(400,.07);
+}
+function hint(){
+ if(won)return;
+ const targets=gems.filter(g=>!g.taken&&!g.hidden);
+ if(!targets.length){
+  if(gems.some(g=>!g.taken&&g.hidden)){$("message").textContent="Collect the 🗝️ key and unlock the 🔒 door to reveal the hidden gem.";beep(620,.08);return;}
+  grid.forEach((row,y)=>row.forEach((v,x)=>{if(v==='P')targets.push({x,y});}));
+ }
+ const queue=[{x:player.x,y:player.y,first:null}],seen=new Set([player.x+','+player.y]);
+ for(let i=0;i<queue.length;i++){
+  const cur=queue[i];
+  if(targets.some(g=>g.x===cur.x&&g.y===cur.y)&&cur.first){
+   $('message').textContent='Hint: move '+cur.first.toUpperCase()+'.';beep(620,.08);return;
+  }
+  for(const [d,dx,dy] of [['up',0,-1],['down',0,1],['left',-1,0],['right',1,0]]){
+   const x=cur.x+dx,y=cur.y+dy,key=x+','+y,tile=tileAt(x,y);
+   if(seen.has(key)||tile==='#'||(tile==='D'&&!doorOpen))continue;
+   seen.add(key);queue.push({x,y,first:cur.first||d});
+  }
+ }
+ $('message').textContent='No clear route found. Try Undo or Restart.';
+}
 document.querySelectorAll("[data-dir]").forEach(b=>b.addEventListener("click",()=>move(b.dataset.dir)));
-$("undo").onclick=undo;$("hint").onclick=hint;$("restart").onclick=()=>loadLevel(level);
-$("sound").onclick=()=>{sound=!sound;$("sound").textContent=sound?"🔊 Sound on":"🔇 Sound off";beep(500,.05)};
-$("nextLevel").onclick=()=>{$("overlay").classList.remove("show");if(level===layouts.length-1)loadLevel(0);else loadLevel(level+1)};
-window.addEventListener("keydown",e=>{let k=e.key.toLowerCase(),d={arrowup:"up",w:"up",arrowdown:"down",s:"down",arrowleft:"left",a:"left",arrowright:"right",d:"right"}[k];if(d){e.preventDefault();move(d)}else if(k==="z"||k==="u")undo()});
-let touch=null;const board=$("board");board.addEventListener("touchstart",e=>{let t=e.changedTouches[0];touch={x:t.clientX,y:t.clientY}},{passive:true});board.addEventListener("touchend",e=>{if(!touch)return;let t=e.changedTouches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;touch=null;if(Math.max(Math.abs(dx),Math.abs(dy))<22)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up"))},{passive:true});
-unlocked=Math.max(1,Number(localStorage.cbbUnlocked||1));stars=Number(localStorage.cbbStars||0);loadLevel(0);
+$("undo").onclick=undo;$("hint").onclick=hint;let restartArmed=null;
+$("restart").onclick=()=>{
+ if(!restartArmed){$("message").textContent="Tap Restart again to confirm.";restartArmed=setTimeout(()=>restartArmed=null,3000);return}
+ clearTimeout(restartArmed);restartArmed=null;loadLevel(level,null,levelStartKeys);$("message").textContent="Level restarted.";
+};
+
+const musicSlider=$("musicVolume"),tuneSlider=$("tuneVolume");
+function syncAudioSettings(){
+ $("musicValue").textContent=Math.round(musicVolume*100)+"%";
+ $("tuneValue").textContent=Math.round(tuneVolume*100)+"%";
+ musicSlider.value=Math.round(musicVolume*100);tuneSlider.value=Math.round(tuneVolume*100);
+}
+musicVolume=safeNumber("cbbMusicVolume",0.35,0,1);
+tuneVolume=safeNumber("cbbTuneVolume",0.65,0,1);
+syncAudioSettings();
+$("settingsBtn").onclick=()=>$("settingsOverlay").classList.add("show");
+$("closeSettings").onclick=()=>$("settingsOverlay").classList.remove("show");
+$("settingsOverlay").addEventListener("click",e=>{if(e.target===$("settingsOverlay"))$("settingsOverlay").classList.remove("show")});
+musicSlider.addEventListener("input",()=>{
+ musicVolume=Number(musicSlider.value)/100;save("cbbMusicVolume",musicVolume);$("musicValue").textContent=musicSlider.value+"%";
+ if(musicVolume<=0)stopMusic();else if(moves>0&&!won)startMusic();
+});
+tuneSlider.addEventListener("input",()=>{
+ tuneVolume=Number(tuneSlider.value)/100;save("cbbTuneVolume",tuneVolume);$("tuneValue").textContent=tuneSlider.value+"%";
+ if(tuneVolume<=0)stopRewardVoice();
+});
+
+function shuffled(a){const out=a.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
+function reachableAll(testGrid,from,targets){
+ const q=[{x:from.x,y:from.y}],seen=new Set([from.x+","+from.y]);
+ for(let i=0;i<q.length;i++){
+  const p=q[i];for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+   const x=p.x+dx,y=p.y+dy,k=x+","+y;
+   if(x<0||x>=7||y<0||y>=7||seen.has(k)||testGrid[y][x]==="#"||testGrid[y][x]==="D")continue;
+   seen.add(k);q.push({x,y});
+  }
+ }
+ return targets.every(p=>seen.has(p.x+","+p.y));
+}
+function rearrange(){
+ if(won)return;
+ if(activeLock&&!doorOpen){$("message").textContent="Unlock the 🔒 vault first before rearranging this maze.";beep(190,.1);return}
+ if(rearrangesLeft<=0){$("message").textContent="No rearranges left in this level.";beep(190,.1);return}
+ const oldGrid=grid.map(r=>r.slice()),oldGems=gems.map(g=>({...g}));
+ let chosen=null;
+ for(let attempt=0;attempt<80&&!chosen;attempt++){
+  const g=oldGrid.map(r=>r.slice());
+  const visibleGems=oldGems.filter(z=>!z.taken&&!z.hidden);
+  let portal=null;g.forEach((r,y)=>r.forEach((v,x)=>{if(v==="P")portal={x,y}}));
+  if(!portal)break;
+  const protectedCells=new Set([player.x+","+player.y,portal.x+","+portal.y]);
+  oldGems.forEach(z=>protectedCells.add(z.x+","+z.y));
+  g.forEach((r,y)=>r.forEach((v,x)=>{if(v==="T"||v==="K"||v==="D")protectedCells.add(x+","+y)}));
+  const wallCells=[],floorCells=[];
+  for(let y=1;y<6;y++)for(let x=1;x<6;x++){
+   const k=x+","+y;if(protectedCells.has(k))continue;
+   if(g[y][x]==="#")wallCells.push({x,y});else if(g[y][x]===".")floorCells.push({x,y});
+  }
+  const swaps=Math.min(3,wallCells.length,floorCells.length);
+  const ws=shuffled(wallCells).slice(0,swaps),fs=shuffled(floorCells).slice(0,swaps);
+  for(let i=0;i<swaps;i++){g[ws[i].y][ws[i].x]=".";g[fs[i].y][fs[i].x]="#"}
+  g[portal.y][portal.x]=".";
+  const spots=[];for(let y=1;y<6;y++)for(let x=1;x<6;x++)if(g[y][x]==="."&&!(x===player.x&&y===player.y)&&!protectedCells.has(x+","+y))spots.push({x,y});
+  if(spots.length<visibleGems.length+1)continue;
+  const destinations=shuffled(spots).slice(0,visibleGems.length+1);
+  const nextGems=oldGems.filter(z=>z.taken||z.hidden).map(z=>({...z}));
+  visibleGems.forEach((z,i)=>nextGems.push({...destinations[i],taken:false,hidden:false}));
+  const nextPortal=destinations[destinations.length-1];g[nextPortal.y][nextPortal.x]="P";
+  const targets=[...nextGems.filter(z=>!z.taken&&!z.hidden),nextPortal];
+  g.forEach((r,y)=>r.forEach((v,x)=>{if(v==="K")targets.push({x,y})}));
+  if(reachableAll(g,player,targets))chosen={grid:g,gems:nextGems};
+ }
+ if(!chosen){$("message").textContent="Could not safely rearrange this maze.";beep(190,.1);return}
+ snapshot();grid=chosen.grid;gems=chosen.gems;rearrangesLeft--;
+ $("rearrange").textContent="🔀 Rearrange ("+rearrangesLeft+")";
+ $("message").textContent="Maze rearranged! "+rearrangesLeft+" left.";
+ render();updateStats();beep(720,.12);
+}
+$("rearrange").onclick=rearrange;
+
+$("nextLevel").onclick=()=>{
+ stopRewardVoice();stopMusic();$("overlay").classList.remove("show");
+ if(level===layouts.length-1){
+  window.cbbPortalExit=null;
+  loadLevel(0,null,0);
+ } else {
+  const exit=window.cbbPortalExit?{...window.cbbPortalExit}:null;
+  const carriedKeys=(level===2)?keys:0;
+  loadLevel(level+1,exit,carriedKeys);
+ }
+};
+window.addEventListener("keydown",e=>{
+ if($('overlay').classList.contains('show')||$('settingsOverlay').classList.contains('show'))return;
+ const target=e.target;
+ if(target&&(/INPUT|TEXTAREA|SELECT/.test(target.tagName)||target.isContentEditable))return;
+ const k=e.key.toLowerCase();
+ const d={arrowup:"up",w:"up",arrowdown:"down",s:"down",arrowleft:"left",a:"left",arrowright:"right",d:"right"}[k];
+ if(d){e.preventDefault();move(d)}else if(k==="z"||k==="u")undo();
+});
+let touch=null;const board=$("board");
+function finishSwipe(x,y){
+ if(!touch)return;
+ const dx=x-touch.x,dy=y-touch.y;touch=null;
+ if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+ move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
+}
+board.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;touch={x:e.clientX,y:e.clientY};},{passive:true});
+board.addEventListener('pointerup',e=>finishSwipe(e.clientX,e.clientY),{passive:true});
+board.addEventListener('pointercancel',()=>{touch=null},{passive:true});
+unlocked=Math.max(1,Math.min(layouts.length,safeNumber('cbbUnlocked',1,1,layouts.length)));
+stars=safeNumber('cbbStars',0);
+$('overlay').addEventListener('click',e=>{
+ if(e.target===$('overlay'))e.stopPropagation();
+});
+window.addEventListener('pagehide',()=>{stopMusic();stopRewardVoice()});
+try{loadLevel(0);}catch(err){$("message").textContent="Init error: "+(err&&err.message?err.message:err);}
 })();
 </script>
 </body>
